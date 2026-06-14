@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoidVedha | Chronicles of the Cosmic Void</title>
+    
+    <!-- Premium Typographic Font Imports -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;900&family=Marcellus&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Vector Icons for Professional Logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #030306;
+            --accent-gold: #ffd700; 
+            --cosmic-glow: rgba(255, 215, 0, 0.2);
+            --card-surface: rgba(10, 10, 16, 0.85);
+            --border-line: rgba(255, 215, 0, 0.15);
+            
+            /* Color variants inspired by the fiery ember depths */
+            --magma-glow: #ff3c00;
+            --ancient-crimson: #990000;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND ENGINE */
+        .ambient-universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: #020205;
+        }
+
+        .aura-node {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            mix-blend-mode: screen;
+        }
+
+        .aura-1 {
+            top: -10%;
+            left: 10%;
+            width: 600px;
+            height: 600px;
+            opacity: 0.22; 
+            animation: floatAura1 14s infinite alternate ease-in-out, cycleColor1 20s infinite linear;
+        }
+
+        .aura-2 {
+            bottom: -5%;
+            right: 5%;
+            width: 650px;
+            height: 650px;
+            opacity: 0.18;
+            animation: floatAura2 18s infinite alternate ease-in-out, cycleColor2 24s infinite linear;
+        }
+
+        /* HEADER CONTROL PANEL */
+        header.nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: linear-gradient(to bottom, rgba(2,2,4,0.9) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .site-identity {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .site-identity span { color: var(--accent-gold); }
+
+        nav.nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav.nav-links a {
+            font-family: 'Cinzel', serif;
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            font-weight: 600;
+        }
+
+        nav.nav-links a:hover, .social-icon-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-icon-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-family: 'Cinzel', serif;
+            border: 1px solid var(--border-line);
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        /* UNIFIED HERO ARCHITECTURE WITH BALANCED ASYMMETRICAL COLUMN SPLIT */
+        .hero-layout-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 160px 40px 60px 40px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text-block {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chiseled-title-wrapper {
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .title-prefix-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 7px;
+            color: #8a8a93;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .chiseled-main-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 5.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.05;
+            background: linear-gradient(
+                to bottom, 
+                #fff7c2 0%, 
+                #ffd700 45%, 
+                #b8860b 55%, 
+                #e6b800 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 3px 0px #4a3600)
+                    drop-shadow(0px 6px 0px #1f1600)
+                    drop-shadow(0px 12px 18px rgba(0, 0, 0, 0.9));
+        }
+
+        .title-suffix-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #cca100;
+            text-transform: uppercase;
+            margin-top: 14px;
+            display: block;
+        }
+
+        .hero-text-block .tagline {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: #b5b5c0;
+            margin-bottom: 0;
+            letter-spacing: 2px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        /* HANUMAN GRAPHIC FRAMING MODULE */
+        .hero-graphic-frame {
+            width: 100%;
+            height: 480px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85);
+            position: relative;
+            background: #000;
+        }
+
+        .hero-graphic-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-graphic-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-graphic-frame::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(3,3,6,0.4) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* PRIMARY LANDSCAPE DISPLAY BLOCK BELOW HERO */
+        .landscape-viewport {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .raw-display-frame {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .raw-display-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* VISUAL SECTION BREAKERS */
+        .divider-signature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            width: 50%;
+        }
+
+        .divider-signature::before, .divider-signature::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.3), transparent);
+        }
+
+        .divider-signature span {
+            color: var(--accent-gold);
+            padding: 0 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+        }
+
+        /* LAYOUT SPACING CONTENT BLOCKS */
+        section {
+            padding: 60px 0;
+        }
+
+        section h2 {
+            font-family: 'Marcellus', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 45px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            position: relative;
+            text-shadow: 0 0 1px rgba(255,255,255,0.8),
+                         0 0 4px var(--magma-glow),
+                         0 0 12px var(--ancient-crimson);
+        }
+
+        .about-grid {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .narrative-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #cccccc;
+        }
+
+        .narrative-text h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .narrative-text p { margin-bottom: 20px; }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .metric-box {
+            background: var(--card-surface);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            border-radius: 12px;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: border-color 0.3s ease;
+        }
+
+        .metric-box:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .metric-val {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .metric-title {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888890;
+        }
+
+        /* HORIZONTAL MARQUEE SYSTEM */
+        .scroller-window {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 15px 0;
+        }
+
+        .scroller-window::before, .scroller-window::after {
+            content: "";
+            height: 100%;
+            width: 15%;
+            position: absolute;
+            top: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .scroller-window::before { left: 0; background: linear-gradient(to right, var(--bg-color) 0%, transparent 100%); }
+        .scroller-window::after { right: 0; background: linear-gradient(to left, var(--bg-color) 0%, transparent 100%); }
+
+        .scroller-track {
+            display: flex;
+            width: max-content;
+            gap: 25px;
+        }
+
+        .track-left { animation: slideL 14s linear infinite; }
+        .track-right { animation: slideR 16s linear infinite; }
+        .scroller-window:hover .scroller-track { animation-play-state: paused; }
+
+        /* ART GALLERY COMPONENT ELEMENT */
+        .art-card {
+            width: 300px;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .art-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        /* REEL COMPONENT SYSTEM */
+        .reel-interactive-box {
+            width: 310px;
+            height: 470px;
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .reel-interactive-box iframe {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 160px);
+            border: none;
+            pointer-events: none; 
+            z-index: 1;
+        }
+
+        .reel-click-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: pointer;
+            text-decoration: none;
+            background: rgba(0,0,0,0);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .reel-badge {
+            background: rgba(2, 2, 4, 0.85);
+            border: 1px solid var(--accent-gold);
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 12;
+        }
+
+        .reel-interactive-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+        }
+
+        .reel-interactive-box:hover .reel-click-overlay {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .reel-interactive-box:hover .reel-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* NEW REFINED, PROFESSIONAL ALLIANCE SECTION */
+        .connect-links-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .professional-link {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: #ffffff;
+            border: 1px solid var(--border-line);
+            padding: 14px 32px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: rgba(10, 10, 16, 0.5);
+        }
+
+        .professional-link i {
+            font-size: 1.2rem;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .professional-link:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(255, 215, 0, 0.04);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .professional-link:hover i {
+            color: var(--accent-gold);
+        }
+
+        /* PORTAL FOOTER */
+        footer.portal-footer {
+            background: #010103;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        footer.portal-footer h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .footer-hub-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 25px 0;
+        }
+
+        .footer-hub-links a {
+            color: #888895;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-hub-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #44444c;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        /* ANIMATION TIMELINES */
+        @keyframes slideL { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 12.5px)); } }
+        @keyframes slideR { 0% { transform: translateX(calc(-50% - 12.5px)); } 100% { transform: translateX(0); } }
+        @keyframes floatAura1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.2); } }
+        @keyframes floatAura2 { 0% { transform: translate(0, 0) scale(1.1); } 100% { transform: translate(-50px, -50px) scale(0.9); } }
+
+        @keyframes cycleColor1 {
+            0% { background: #ff3c00; }     
+            33% { background: #6a0dad; }    
+            66% { background: #ffaa00; }    
+            100% { background: #ff3c00; }
+        }
+        @keyframes cycleColor2 {
+            0% { background: #ffb300; }     
+            33% { background: #cc0052; }    
+            66% { background: #4a148c; }    
+            100% { background: #ffb300; }
+        }
+
+        @media (max-width: 950px) {
+            .hero-layout-wrapper { grid-template-columns: 1fr; padding-top: 140px; text-align: center; gap: 30px; }
+            .hero-text-block { text-align: center; items: center; }
+            .chiseled-main-title { font-size: 3.5rem; }
+            .hero-graphic-frame { height: 380px; max-width: 500px; margin: 0 auto; }
+            .about-grid { grid-template-columns: 1fr; gap: 35px; }
+            header.nav-bar { flex-direction: column; gap: 15px; padding: 20px; position: absolute; }
+            .footer-hub-links { flex-direction: column; gap: 15px; }
+            .connect-links-wrapper { flex-direction: column; gap: 15px; align-items: center; }
+            .professional-link { width: 80%; max-width: 300px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Grid Backdrop -->
+    <div class="ambient-universe">
+        <div class="aura-node aura-1"></div>
+        <div class="aura-node aura-2"></div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="nav-bar">
+        <a href="#" class="site-identity"><span>🔱</span> VoidVedha</a>
+        <nav class="nav-links">
+            <a href="#genesis">Genesis</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#chronicles">Chronicles</a>
+            <a href="#alliance">Connect</a>
+            <a href="https://www.instagram.com/voidvedha/" target="_blank" class="social-icon-link">Instagram</a>
+        </nav>
+    </header>
+
+    <!-- UNIFIED HERO SECTION -->
+    <div class="hero-layout-wrapper">
+        <div class="hero-text-block">
+            <div class="chiseled-title-wrapper">
+                <span class="title-prefix-tag">A Cosmic Legend Begins</span>
+                <h1 class="chiseled-main-title">VoidVedha</h1>
+                <span class="title-suffix-tag">Cinematic Vedic Lore</span>
+            </div>
+            <p class="tagline">Cinematic interpretations of ancient Vedic lore. Reimagining legendary histories into high-fidelity cosmic landscapes.</p>
+        </div>
+        
+        <div class="hero-graphic-frame">
+            <img src="Hanuman.jpg" alt="VoidVedha Ancient Hanuman Mythic Canvas Artwork">
+        </div>
+    </div>
+
+    <!-- PRIMARY LANDSCAPE UNIT FRAME -->
+    <div class="landscape-viewport">
+        <div class="raw-display-frame">
+            <img src="Landscape.png" alt="VoidVedha Mythic Landscape Canvas Source">
+        </div>
+    </div>
+
+    <div class="divider-signature"><span>◇ ◇ ◇</span></div>
+
+    <!-- GENESIS BRIEF SECTION -->
+    <section id="genesis">
+        <h2>The Core Genesis</h2>
+        <div class="about-grid">
+            <div class="narrative-text">
+                <h3>Resurrecting Eternal Manuscripts</h3>
+                <p>VoidVedha does not simply summarize historical folklore—we decode sacred, ancient manuscripts and recreate them into breathtaking graphic universes. By extracting raw, unadulterated descriptions from millennial-old texts, we design modern digital windows to manifest the cosmic scale of Sanatan Dharma.</p>
+                <p>From mapping the anatomical fury of absolute warrior avatars to diving deep into the nuanced, multi-dimensional profiles of complex Asuras, each chronicle pairs custom conceptual art with dark atmospheric orchestration.</p>
+                
+                <p style="margin-top: 25px; border-left: 2px solid var(--accent-gold); padding-left: 15px;">
+                    <strong>Partner with us</strong> to scale your exponential growth and command dominant brand visibility across a rapidly expanding demographic. By anchoring your identity to our high-fidelity, premium visual narratives, you gain direct access to an intensely captivated audience, securing <strong>unrivaled viewer retention rates</strong> that traditional advertising cannot replicate. We guarantee seamless, organic brand integrations that respect our aesthetic integrity while delivering undeniable, absolute impact.
+                </p>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-val">100K+</div>
+                    <div class="metric-title">Cosmic Views</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val">&lt; 30</div>
+                    <div class="metric-title">Days Traversed</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val">200+</div>
+                    <div class="metric-title">Initiated Seekers</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val">2K+</div>
+                    <div class="metric-title">Daily Engagements</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-signature"><span>◇ ◇ ◇</span></div>
+
+    <!-- IMAGE SCROLLER -->
+    <section id="gallery">
+        <h2>Mythic Art Gallery</h2>
+        <div class="scroller-window">
+            <div class="scroller-track track-left">
+                <div class="art-card"><img src="art1.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art2.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art3.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art4.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                
+                <div class="art-card"><img src="art1.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art2.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art3.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+                <div class="art-card"><img src="art4.png" alt="VoidVedha Visual Concept Artwork Asset"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-signature"><span>◇ ◇ ◇</span></div>
+
+    <!-- REELS ENGINE -->
+    <section id="chronicles">
+        <h2>The Cinematic Chronicles</h2>
+        <div class="scroller-window">
+            <div class="scroller-track track-right">
+                
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DZaFEX6y3pz/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DZaFEX6y3pz/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+                
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DYxB2ZDSSMi/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DYxB2ZDSSMi/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DZcoaXHyIWZ/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DZcoaXHyIWZ/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DZXDqsCyE_M/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DZXDqsCyE_M/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DZkbBg_yLDE/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DZkbBg_yLDE/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+
+                <div class="reel-interactive-box">
+                    <iframe src="https://www.instagram.com/p/DY4uMJ9Skqd/embed/" scrolling="no"></iframe>
+                    <a href="https://www.instagram.com/p/DY4uMJ9Skqd/" target="_blank" class="reel-click-overlay">
+                        <span class="reel-badge">Watch Reel</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-signature"><span>◇ ◇ ◇</span></div>
+
+    <!-- REFINED CONNECT LINKS WITH LOGOS -->
+    <section id="alliance">
+        <h2>Enter The Alliance</h2>
+        <div class="connect-links-wrapper">
+            <a href="https://www.instagram.com/voidvedha/" target="_blank" class="professional-link">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="mailto:obscuraworld2026@gmail.com" class="professional-link">
+                <i class="fas fa-envelope"></i> Email Us
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER TERMINAL -->
+    <footer class="portal-footer">
+        <h4>VoidVedha</h4>
+        <div class="footer-hub-links">
+            <a href="https://www.instagram.com/voidvedha/" target="_blank">instagram.com/voidvedha</a>
+            <a href="mailto:obscuraworld2026@gmail.com">obscuraworld2026@gmail.com</a>
+        </div>
+        <p class="footer-copy">© VoidVedha Chronicles. All Concepts Reserved.</p>
+    </footer>
+
+</body>
+</html>
