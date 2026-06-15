@@ -209,10 +209,113 @@
             display: block;
         }
 
+        /* HIGH-PERFORMANCE ANIMATED COLLABORATION ENGINE */
+        .collab-interactive-hub {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 620px;
+        }
+
+        /* Animated Shimmer Badge */
+        .partnership-badge-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, rgba(255,215,0,0.03) 0%, rgba(255,215,0,0.08) 50%, rgba(255,215,0,0.03) 100%);
+            background-size: 200% auto;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffd700;
+            width: fit-content;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            animation: luxurySheen 4s linear infinite;
+        }
+
+        /* Live Radar Pulse Animation */
+        .radar-pulse-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 8px;
+            height: 8px;
+        }
+
+        .radar-core {
+            width: 8px;
+            height: 8px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .radar-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #00ff66;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: radarRipple 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+            z-index: 1;
+        }
+
+        /* Fluid, Broad-Niche Subtext */
+        .collab-narrative-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #b5b5c0;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .interest-accent-line {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-top: 6px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff 0%, #ffe875 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: luxurySheen 6s linear infinite;
+        }
+
+        /* ⚡ STRATEGIC OBJECTION KILLER FRAME ⚡ */
+        .pitch-objection-killer {
+            background: rgba(255, 60, 0, 0.02);
+            border-left: 2px solid var(--magma-glow);
+            padding: 12px 18px;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: #a0a0aa;
+            letter-spacing: 0.5px;
+            box-shadow: inset 10px 0 20px rgba(255, 60, 0, 0.01);
+        }
+
+        .pitch-objection-killer strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
         .hero-text-block .tagline {
             font-size: 1.05rem;
             font-weight: 300;
             color: #b5b5c0;
+            margin-top: 25px;
             margin-bottom: 0;
             letter-spacing: 2px;
             max-width: 580px;
@@ -501,7 +604,7 @@
             transform: translateY(0);
         }
 
-        /* NEW REFINED, PROFESSIONAL ALLIANCE SECTION */
+        /* REFINED, PROFESSIONAL ALLIANCE SECTION */
         .connect-links-wrapper {
             display: flex;
             justify-content: center;
@@ -592,6 +695,16 @@
         @keyframes slideR { 0% { transform: translateX(calc(-50% - 12.5px)); } 100% { transform: translateX(0); } }
         @keyframes floatAura1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.2); } }
         @keyframes floatAura2 { 0% { transform: translate(0, 0) scale(1.1); } 100% { transform: translate(-50px, -50px) scale(0.9); } }
+        
+        /* Premium Core Animations */
+        @keyframes radarRipple {
+            0% { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(3.5); opacity: 0; }
+        }
+        @keyframes luxurySheen {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
 
         @keyframes cycleColor1 {
             0% { background: #ff3c00; }     
@@ -616,6 +729,8 @@
             .footer-hub-links { flex-direction: column; gap: 15px; }
             .connect-links-wrapper { flex-direction: column; gap: 15px; align-items: center; }
             .professional-link { width: 80%; max-width: 300px; justify-content: center; }
+            .partnership-badge-premium { margin: 0 auto; }
+            .pitch-objection-killer { border-left: none; border-top: 2px solid var(--magma-glow); border-radius: 0 0 12px 12px; }
         }
     </style>
 </head>
@@ -639,13 +754,33 @@
         </nav>
     </header>
 
-    <!-- UNIFIED HERO SECTION -->
+    <!-- UNIFIED HERO SECTION WITH ANIMATED PARTNERSHIP ENGINE -->
     <div class="hero-layout-wrapper">
         <div class="hero-text-block">
             <div class="chiseled-title-wrapper">
                 <span class="title-prefix-tag">A Cosmic Legend Begins</span>
                 <h1 class="chiseled-main-title">VoidVedha</h1>
                 <span class="title-suffix-tag">Cinematic Vedic Lore</span>
+                
+                <!-- ANIMATED COLLABORATION HUD ELEMENT -->
+                <div class="collab-interactive-hub">
+                    <div class="partnership-badge-premium">
+                        <div class="radar-pulse-container">
+                            <div class="radar-core"></div>
+                            <div class="radar-wave"></div>
+                        </div>
+                        Open for Global Partnerships &amp; Collabs
+                    </div>
+                    <p class="collab-narrative-text">
+                        Available across all brands and industries. Primary creative interests in:
+                        <span class="interest-accent-line">Indian Anime • Hindu Mythology • Indian Indie Games</span>
+                    </p>
+                    
+                    <!-- ⚡ NEW: OBJECTION KILLER CONVERSION CARD ⚡ -->
+                    <div class="pitch-objection-killer">
+                        <strong>Metrics lie; attention doesn't.</strong> While massive accounts suffer from diluted algorithms and ghost followers, VoidVedha commands pure cultural resonance. Partnering with a hyper-growth community early means capturing **uncompromised viewer retention** and deep loyalty before the market gets saturated. Let's build.
+                    </div>
+                </div>
             </div>
             <p class="tagline">Cinematic interpretations of ancient Vedic lore. Reimagining legendary histories into high-fidelity cosmic landscapes.</p>
         </div>
